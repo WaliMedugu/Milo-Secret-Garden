@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milo's Secret Garden</title>
+  <meta name="description" content="A garden full of treasures, tucked behind the ivy. Accessories, clothing, digital goodies and letters, all hand-picked by Milo.">
+  <meta name="theme-color" content="#f8dfe8">
+  <meta property="og:title" content="Milo's Secret Garden">
+  <meta property="og:description" content="A garden full of treasures, tucked behind the ivy.">
+  <meta property="og:image" content="assets/logo-colour.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#garden">Skip to the garden</a>
+
+  <!-- Shared patterns, gradients and shapes; filled in from js/art.js -->
+  <svg class="defs" id="garden-defs" width="0" height="0" aria-hidden="true" focusable="false"></svg>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Milo's Secret Garden: back to the gate">
+      <span class="logo-img" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" aria-label="Garden paths">
+      <a href="#burrow">Treasures</a>
+      <a href="#cottage">Wardrobe</a>
+      <a href="#meadow">Stickers</a>
+      <a href="#post">Letters</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="sound" type="button" aria-pressed="true" title="Garden sounds">
+        <span class="sound__on" aria-hidden="true">♪</span><span class="sound__off" aria-hidden="true">♪̸</span>
+        <span class="sr-only">Garden sounds</span>
+      </button>
+      <div class="satchel-wrap">
+        <button class="satchel" type="button" aria-expanded="false" aria-controls="satchel-panel">
+          <svg class="satchel__bag" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <g stroke="#3b2430" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M12 14C12 6 28 6 28 14" fill="none"/>
+              <rect x="6" y="13" width="28" height="22" rx="7" fill="#f6d26a"/>
+              <path d="M6 21Q20 29 34 21" fill="#f2c14e"/>
+              <circle cx="20" cy="25" r="3" fill="#e8558e"/>
+            </g>
+          </svg>
+          <span class="satchel__count"><b>0</b>/7</span>
+          <span class="sr-only">treasures in Bunnie's satchel</span>
+        </button>
+        <div class="satchel-panel" id="satchel-panel" hidden>
+          <p class="satchel-panel__title">Bunnie's satchel</p>
+          <p class="satchel-panel__hint">Bunnie dropped seven treasures somewhere in the garden. Tap anything shiny.</p>
+          <ul class="satchel-panel__slots"></ul>
+          <button class="satchel-panel__reset" type="button">Hide them all again</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. The gate: scroll to part the ivy, turn the key and walk in -->
+    <section class="gate" aria-label="The garden gate">
+      <div class="gate__sticky">
+        <div class="vista" data-art="vista"></div>
+
+        <div class="scene">
+          <div data-art="wall"></div>
+          <div class="doorway">
+            <div class="doorway__glow"></div>
+            <div class="door">
+              <span class="door__window"></span>
+              <span class="door__strap door__strap--top"></span>
+              <span class="door__strap door__strap--bottom"></span>
+              <span class="door__ring"></span>
+              <span class="door__keyhole"></span>
+              <span class="door__edge"></span>
+            </div>
+          </div>
+          <div data-art="front"></div>
+          <div class="gate__key" data-art="key"></div>
+          <div class="gate__bunnie" data-mascot="bunnie">
+            <p class="bubble bubble--gate">Psst! Want to see something secret?</p>
+          </div>
+        </div>
+        <div class="gate__light"></div>
+
+        <div class="gate__intro">
+          <h1 class="gate__title">
+            <span class="sr-only">Milo's Secret Garden</span>
+            <span class="logo-img logo-img--hero" aria-hidden="true"></span>
+          </h1>
+          <p class="gate__tagline">A garden full of treasures, tucked behind the ivy.</p>
+        </div>
+
+        <div class="gate__cta">
+          <button class="btn btn--key" type="button" data-turn-key>
+            <span class="btn__key" data-art="key"></span>Turn the key
+          </button>
+          <p class="gate__hint"><span class="gate__hint-dot" aria-hidden="true"></span>or scroll to wander in</p>
+        </div>
+
+        <div class="gate__welcome">
+          <p class="eyebrow">Shh… you found it.</p>
+          <h2 class="st" data-sticker>Welcome in!</h2>
+          <p class="gate__welcome-text">Wander the paths, meet the garden folk and keep your eyes open. Bunnie dropped seven treasures somewhere in here.</p>
+          <a class="btn btn--leaf" href="#garden">Meet the garden folk</a>
+          <div class="gate__guide" data-mascot="bunnie">
+            <p class="bubble">This way!</p>
+          </div>
+        </div>
+
+        <button class="treasure" type="button" data-treasure="pearl"></button>
+      </div>
+    </section>
+
+    <!-- 2. The garden folk -->
+    <section class="folk" id="garden">
+      <svg class="fringe" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60V22C40 6 60 30 90 18S140 0 170 16 220 34 250 14 300 2 330 18 380 30 410 12 460 0 490 16 540 32 570 14 620 2 650 18 700 30 730 12 780 0 810 16 860 32 890 14 940 2 970 18 1020 30 1050 12 1100 0 1130 16 1180 32 1210 14 1260 2 1290 18 1340 30 1370 12 1420 2 1440 14V60Z"/></svg>
+      <header class="section-head reveal">
+        <p class="eyebrow">The garden folk</p>
+        <h2 class="st" data-sticker>Four little helpers</h2>
+        <p class="lede">Every corner of the garden has a keeper. Say hi, they love visitors.</p>
+      </header>
+
+      <div class="folk__grid">
+        <article class="plot plot--bunnie reveal" id="burrow" style="--i:0">
+          <div class="plot__arch"><div class="plot__critter" data-mascot="bunnie" data-hold="gem"></div></div>
+          <div class="plot__body">
+            <p class="plot__place">The Treasure Burrow <span>Accessories</span></p>
+            <h3 class="plot__name">Bunnie</h3>
+            <p class="plot__bubble">Hi! I collect shiny things: charms, pearls, belts that jingle. Want to see my stash?</p>
+            <a class="plot__link" href="#burrow" data-soon="The burrow opens soon. I'm still polishing everything!">Peek in the burrow</a>
+          </div>
+        </article>
+
+        <article class="plot plot--piggie reveal" id="cottage" style="--i:1">
+          <div class="plot__arch"><div class="plot__critter" data-mascot="piggie"></div></div>
+          <div class="plot__body">
+            <p class="plot__place">The Dress-up Cottage <span>Clothing</span></p>
+            <h3 class="plot__name">Piggie</h3>
+            <p class="plot__bubble">Hello, hello! I sew, I bake and I play dress-up every single day. Come try something on!</p>
+            <a class="plot__link" href="#cottage" data-soon="Piggie's still pressing the dresses. Come back soon!">Step into the cottage</a>
+          </div>
+        </article>
+
+        <article class="plot plot--pangie reveal" id="meadow" style="--i:2">
+          <div class="plot__arch"><div class="plot__critter" data-mascot="pangie"></div></div>
+          <div class="plot__body">
+            <p class="plot__place">The Sticker Meadow <span>Digital goodies</span></p>
+            <h3 class="plot__name">Pangie</h3>
+            <p class="plot__bubble">Hi hi! Yes, I'm covered in stickers. On purpose. Printables, collages and colouring pages live here.</p>
+            <a class="plot__link" href="#meadow" data-soon="Pangie's still cutting out stickers. Almost ready!">Wander the meadow</a>
+          </div>
+        </article>
+
+        <article class="plot plot--pidgie reveal" id="post" style="--i:3">
+          <div class="plot__arch"><div class="plot__critter" data-mascot="pidgie"></div></div>
+          <div class="plot__body">
+            <p class="plot__place">Pidgie's Post <span>The blog</span></p>
+            <h3 class="plot__name">Pidgie</h3>
+            <p class="plot__bubble">Hello, reader! I read, I write and I have a lot of feelings about outfits. Letters every week.</p>
+            <a class="plot__link" href="#post" data-soon="Pidgie's first letter is still in the inkpot!">Read the letters</a>
+          </div>
+        </article>
+      </div>
+
+      <button class="treasure" type="button" data-treasure="cherry" style="right:5%;top:7%"></button>
+      <button class="treasure" type="button" data-treasure="ring" style="left:3%;bottom:5%"></button>
+    </section>
+
+    <!-- 3. The Milo method -->
+    <section class="method" id="method">
+      <div class="tape-measure" aria-hidden="true"></div>
+      <div class="method__inner">
+        <div class="method__copy reveal">
+          <p class="eyebrow">The Milo method</p>
+          <h2 class="st" data-sticker>Milofy it</h2>
+          <p>Start with a base everyone agrees on. Then sneak in the fun: a bow, a belt, the pearls you always reach for. There should always be something fun to look at.</p>
+          <div class="chips" role="group" aria-label="Add a fun piece">
+            <button class="chip" type="button" aria-pressed="false" data-piece="bow">White bow</button>
+            <button class="chip" type="button" aria-pressed="false" data-piece="belt">White belt</button>
+            <button class="chip" type="button" aria-pressed="false" data-piece="pearls">Pearls</button>
+            <button class="chip" type="button" aria-pressed="false" data-piece="cherry">Cherry charm</button>
+            <button class="chip" type="button" aria-pressed="false" data-piece="daisy">Daisy clip</button>
+          </div>
+          <div class="method__actions">
+            <button class="btn btn--sparkle" type="button" data-milofy>Milofy it</button>
+            <div class="meter" aria-live="polite">
+              <span class="meter__label">Fun-o-meter</span>
+              <span class="meter__buds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="meter__text">Plain base. Parents approve.</span>
+            </div>
+          </div>
+          <p class="method__rule"><span>Milo's rule:</span> keep four go-to pieces that go with everything.</p>
+        </div>
+        <div class="method__stage reveal">
+          <div class="method__spot" aria-hidden="true"></div>
+          <div data-art="form"></div>
+          <button class="treasure" type="button" data-treasure="bell" style="right:8%;bottom:9%"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. A note from Milo -->
+    <section class="note" id="note">
+      <div class="note__inner">
+        <article class="letter reveal">
+          <span class="tape tape--l" aria-hidden="true"></span>
+          <span class="tape tape--r" aria-hidden="true"></span>
+          <p class="letter__hi">Hi, I'm Milo!</p>
+          <p>I build every outfit the same way: start simple, then add the thing that makes me smile. A white bow. A belt that's a little bit much. Pearls, always pearls.</p>
+          <p>This garden is where I keep all of those little things, the accessories, the clothes, the stickers and the stories, so you can find the piece that feels like you.</p>
+          <p class="letter__moral">Be unique. More importantly, be yourself.</p>
+          <p class="letter__sign">Milo <svg viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20C4 14 1 9 3 5C5 1 10 2 12 6C14 2 19 1 21 5C23 9 20 14 12 20Z" fill="#e8558e"/></svg></p>
+          <svg class="letter__flower" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><use href="#fl-daisy" transform="scale(2.6)"/></svg>
+        </article>
+        <figure class="polaroid reveal">
+          <div class="polaroid__img" data-mascot="bunnie"></div>
+          <figcaption>Bunnie, guarding the good stuff</figcaption>
+          <button class="treasure" type="button" data-treasure="daisy" style="right:-6%;top:-7%"></button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. Ordering -->
+    <section class="order" id="order">
+      <header class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 class="st" data-sticker>Take a treasure home</h2>
+      </header>
+      <ol class="stones">
+        <li class="stone reveal" style="--i:0">
+          <span class="stone__num">1</span>
+          <h3>Pick a treasure</h3>
+          <p>Find something that makes you smile. That's the only rule.</p>
+        </li>
+        <li class="stone reveal" style="--i:1">
+          <span class="stone__num">2</span>
+          <h3>Send a transfer</h3>
+          <p>Pay into the garden account on the seed packet below.</p>
+        </li>
+        <li class="stone reveal" style="--i:2">
+          <span class="stone__num">3</span>
+          <h3>Send your receipt</h3>
+          <p>Message Milo with your receipt and your treasure hops its way to you.</p>
+        </li>
+      </ol>
+      <div class="packet reveal" data-payment>
+        <div class="packet__top"><span>Garden account</span></div>
+        <div class="packet__body">
+          <dl class="packet__details" data-payment-details hidden>
+            <div><dt>Bank</dt><dd data-pay="bank"></dd></div>
+            <div><dt>Account name</dt><dd data-pay="accountName"></dd></div>
+            <div><dt>Account number</dt><dd><span data-pay="accountNumber"></span><button class="copy" type="button" data-copy>Copy</button></dd></div>
+          </dl>
+          <p class="packet__soon" data-payment-soon>The account details are still sprouting. They'll bloom right here soon.</p>
+          <a class="btn btn--leaf packet__wa" data-whatsapp hidden>Message Milo on WhatsApp</a>
+        </div>
+        <button class="treasure" type="button" data-treasure="star" style="right:-5%;bottom:12%"></button>
+      </div>
+    </section>
+
+    <!-- 6. Letters -->
+    <section class="letters" id="letterbox">
+      <div class="envelope reveal">
+        <div class="envelope__flap" aria-hidden="true"></div>
+        <div class="envelope__seal" aria-hidden="true"></div>
+        <div class="envelope__card">
+          <p class="eyebrow">Letters from Pidgie</p>
+          <h2 class="st st--sm" data-sticker>Get the garden post</h2>
+          <p>New treasures, outfit ideas and the occasional dramatic story, delivered by pigeon. Well, by email.</p>
+          <form class="letters__form" novalidate>
+            <label class="sr-only" for="letters-email">Your email</label>
+            <input id="letters-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <button class="btn" type="submit">Send me letters</button>
+          </form>
+          <p class="letters__msg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="envelope__pidgie" data-mascot="pidgie"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dusk">
+    <div class="dusk__moon" aria-hidden="true"></div>
+    <div class="dusk__flies" aria-hidden="true"></div>
+    <div class="dusk__inner">
+      <h2 class="st" data-sticker>Come back soon</h2>
+      <p>The gate stays unlatched for you.</p>
+      <p class="dusk__links">
+        <a href="#top">Back to the gate</a>
+        <a data-whatsapp hidden>WhatsApp</a>
+      </p>
+      <p class="dusk__credit">Art, treasures and big ideas by Milo. Garden grown by <a href="https://blue-particle-studios.vercel.app/">Blue Particle Studios</a>.</p>
+    </div>
+    <svg class="dusk__hedge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 120V70C30 40 60 60 80 50S120 10 150 40 190 70 220 44 270 20 300 48 340 74 370 46 420 18 450 44 500 72 530 50 570 20 600 46 650 70 680 40 720 14 760 44 800 74 830 48 870 22 900 46 950 70 980 42 1020 16 1060 46 1100 74 1130 46 1170 22 1200 50 1250 72 1280 44 1320 18 1350 48 1400 70 1440 52V120Z"/></svg>
+    <button class="treasure" type="button" data-treasure="locket" style="left:12%;bottom:30%"></button>
+  </footer>
+
+  <div class="vine" aria-hidden="true"></div>
+  <div class="toast" role="status" aria-live="polite">
+    <span class="toast__face" aria-hidden="true"></span>
+    <p class="toast__text"></p>
+  </div>
+
+  <dialog class="party" aria-labelledby="party-title">
+    <div class="party__critter" data-mascot="bunnie" data-hold="gem"></div>
+    <h2 class="st st--sm" id="party-title" data-sticker>You found them all!</h2>
+    <p>All seven treasures are back in Bunnie's satchel, and he's beside himself. Garden friends get the first peek when the treasures go on sale, so come join the letters list.</p>
+    <div class="party__actions">
+      <a class="btn" href="#letterbox" data-close>Join the letters list</a>
+      <button class="btn btn--ghost" type="button" data-close>Keep wandering</button>
+    </div>
+  </dialog>
+
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
